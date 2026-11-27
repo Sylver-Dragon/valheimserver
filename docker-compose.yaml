@@ -1,0 +1,28 @@
+version: "3.2"
+
+services:
+  valheim:
+    image: sylver-dragon/valheimserver:latest
+    ports:
+        - 2456:2456/udp
+        - 2457:2457/udp
+        - 2458:2458/udp
+    environment:
+      TZ: 'America/New_York'
+      ServerName: 'My Valheim Server'
+      WorldName: 'MyWorld'
+      ServerPass: 'ValheimPass'
+      ServerPort: '2456'
+      Public: 0
+    volumes:
+      - valheim_config:/home/steam/.config
+      - valheim_logs:/home/steam/logs
+      - valheim_server:/home/steam/valheimserver
+      - steamcmd:/home/steam/steamcmd
+
+volumes:
+  valheim_config:
+  valheim_logs:
+  valheim_server:
+  steamcmd:
+    external: true
